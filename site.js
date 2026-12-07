@@ -1,9 +1,40 @@
 const stage = document.querySelector('.stage');
 const play = document.querySelector('.reel-play');
+const film = document.querySelector('.stage-film');
+const motion = document.querySelector('.stage-motion');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function playBackground() {
+  if (!film.getAttribute('src')) film.src = film.dataset.src;
+  film.play().catch(() => {
+    motion.textContent = 'Play background';
+  });
+}
+
+film.addEventListener('playing', () => {
+  film.classList.add('is-visible');
+  motion.textContent = 'Pause background';
+});
+film.addEventListener('pause', () => {
+  motion.textContent = 'Play background';
+});
+film.addEventListener('error', () => {
+  motion.hidden = true;
+  film.classList.remove('is-visible');
+});
+motion.hidden = false;
+motion.addEventListener('click', () => {
+  if (film.paused) playBackground();
+  else film.pause();
+});
+if (!reducedMotion.matches && !navigator.connection?.saveData) playBackground();
+reducedMotion.addEventListener('change', (event) => {
+  if (event.matches) film.pause();
+});
 
 play.addEventListener('click', () => {
-  const existingPlayer = stage.querySelector('iframe');
-  if (existingPlayer) return;
+  if (stage.querySelector('iframe')) return;
+  film.pause();
   const player = document.createElement('iframe');
   player.title = 'Timotius Jeremy | Design in Motion showreel';
   player.src = 'https://www.youtube-nocookie.com/embed/B3zRo_n6jt4?autoplay=1';
@@ -17,6 +48,7 @@ play.addEventListener('click', () => {
 
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
   stage.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches) return;
     const bounds = stage.getBoundingClientRect();
     stage.style.setProperty('--pan-x', `${(event.clientX - bounds.left - bounds.width / 2) / 55}px`);
     stage.style.setProperty('--pan-y', `${(event.clientY - bounds.top - bounds.height / 2) / 45}px`);
@@ -26,3 +58,27 @@ if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').mat
     stage.style.setProperty('--pan-y', '0px');
   });
 }
+
+const filters = document.querySelector('.project-filters');
+const buttons = [...filters.querySelectorAll('button')];
+const projects = [...document.querySelectorAll('.project')];
+const status = document.querySelector('#filter-status');
+
+function filterProjects(active) {
+  const category = active.dataset.filter;
+  buttons.forEach((button) => {
+    button.setAttribute('aria-pressed', String(button === active));
+  });
+  let count = 0;
+  for (const project of projects) {
+    project.hidden = category !== 'all' && project.dataset.category !== category;
+    if (!project.hidden) count++;
+  }
+  status.textContent = count === 1 ? 'Showing one project' : `Showing ${count} projects`;
+}
+filters.hidden = false;
+buttons.forEach((button) => button.addEventListener('click', () => filterProjects(button)));
+
+document.querySelector('.stage-caption a').addEventListener('click', () => {
+  if (document.querySelector('#ai-battle').hidden) filterProjects(buttons[0]);
+});
