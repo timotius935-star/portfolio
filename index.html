@@ -6,8 +6,8 @@
   <meta name="robots" content="noindex">
   <meta name="description" content="Selected motion graphics, key visuals and video editing by Timotius Jeremy, Senior Motion & Graphic Designer.">
   <title>Timotius Jeremy | Design in Motion</title>
-  <link rel="stylesheet" href="./style.css?v=aperture">
-  <script src="./site.js?v=aperture" defer></script>
+  <link rel="stylesheet" href="./style.css?v=iris-archive">
+  <script src="./site.js?v=iris-archive" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -25,8 +25,12 @@
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="stage" id="reel">
-        <img class="stage-image" src="./hero.webp" alt="" fetchpriority="high">
+        <img class="stage-image" src="./hero.webp" alt="" fetchpriority="high" draggable="false">
         <video class="stage-film" data-src="./film-preview.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
+        <div class="hero-iris" aria-hidden="true">
+          <img src="./hero.webp" alt="" loading="eager">
+          <div class="iris-outline"></div>
+        </div>
         <div class="frame-gate" aria-hidden="true"></div>
         <div class="stage-inner wrap">
           <div class="hero-intro">
@@ -63,7 +67,10 @@
     <section class="work wrap" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <a class="text-link" href="./timotius-jeremy-portfolio.pdf" target="_blank" rel="noopener">Full portfolio (PDF)</a>
+        <div class="section-links">
+          <a class="text-link" href="#archive">Browse all work</a>
+          <a class="text-link" href="./timotius-jeremy-portfolio.pdf" target="_blank" rel="noopener">Full portfolio (PDF)</a>
+        </div>
       </div>
       <div class="project-filters" role="group" aria-label="Filter projects" hidden>
         <button type="button" data-filter="all" aria-pressed="true">All work</button>
@@ -118,6 +125,356 @@
         </article>
       </div>
     </section>
+
+
+    <section class="archive wrap" id="archive" aria-labelledby="archive-title">
+      <div class="section-head">
+        <h2 id="archive-title">Motion &amp; KV archive</h2>
+        <p class="archive-count">10 motion projects · 18 key visuals</p>
+      </div>
+      <div class="archive-filters" role="group" aria-label="Filter archive" hidden>
+        <button type="button" data-archive-filter="all" aria-pressed="true">All 28</button>
+        <button type="button" data-archive-filter="motion" aria-pressed="false">Motion &amp; editing 10</button>
+        <button type="button" data-archive-filter="kv" aria-pressed="false">Key visuals 18</button>
+      </div>
+      <p class="visually-hidden" id="archive-status" role="status"></p>
+      <div class="archive-grid">
+        <article class="archive-card archive-card-contained" id="motion-atm-emas" data-kind="motion">
+          <a class="archive-link" href="./motion-atm-emas.mp4" aria-label="Play ATM Emas">
+            <div class="archive-art">
+              <img src="./motion-atm-emas.webp" width="1050" height="456" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:15</span>
+            </div>
+            <div class="archive-label">
+              <h3>ATM Emas</h3>
+              <p>Product awareness · Anamorphic display</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="motion-city-run" data-kind="motion">
+          <a class="archive-link" href="./motion-city-run.mp4" aria-label="Play Livin’ City Run">
+            <div class="archive-art">
+              <img src="./motion-city-run.webp" width="506" height="900" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:15</span>
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ City Run</h3>
+              <p>Event teaser · Vertical motion</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="motion-edeposito" data-kind="motion">
+          <a class="archive-link" href="./motion-edeposito.mp4" aria-label="Play Livin’ eDeposito Plus">
+            <div class="archive-art">
+              <img src="./motion-edeposito.webp" width="506" height="900" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:15</span>
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ eDeposito Plus</h3>
+              <p>Product education · Vertical motion</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="motion-livin-food" data-kind="motion">
+          <a class="archive-link" href="./motion-livin-food.mp4" aria-label="Play Livin’ Food">
+            <div class="archive-art">
+              <img src="./motion-livin-food.webp" width="381" height="900" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:15</span>
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ Food</h3>
+              <p>Campaign motion · Tall display</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="motion-merchant-fomo" data-kind="motion">
+          <a class="archive-link" href="./motion-merchant-fomo.mp4" aria-label="Play Merchant FOMO">
+            <div class="archive-art">
+              <img src="./motion-merchant-fomo.webp" width="1050" height="591" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:55</span>
+            </div>
+            <div class="archive-label">
+              <h3>Merchant FOMO</h3>
+              <p>Promotional motion · LED display</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="motion-indomaret" data-kind="motion">
+          <a class="archive-link" href="./motion-indomaret.mp4" aria-label="Play Menara Indomaret">
+            <div class="archive-art">
+              <img src="./motion-indomaret.webp" width="1050" height="148" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>2:45</span>
+            </div>
+            <div class="archive-label">
+              <h3>Menara Indomaret</h3>
+              <p>Motion design · Curved ultrawide display</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="motion-jacoweek-opening" data-kind="motion">
+          <a class="archive-link" href="./motion-jacoweek-opening.mp4" aria-label="Play Jacoweek Opening">
+            <div class="archive-art">
+              <img src="./motion-jacoweek-opening.webp" width="506" height="900" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:44</span>
+            </div>
+            <div class="archive-label">
+              <h3>Jacoweek Opening</h3>
+              <p>Event opening · Vertical edit</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="motion-jacoweek-coffee" data-kind="motion">
+          <a class="archive-link" href="./motion-jacoweek-coffee.mp4" aria-label="Play Jacoweek Coffee">
+            <div class="archive-art">
+              <img src="./motion-jacoweek-coffee.webp" width="506" height="900" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:24</span>
+            </div>
+            <div class="archive-label">
+              <h3>Jacoweek Coffee</h3>
+              <p>Video editing · Product reveal</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="motion-bintan-marathon" data-kind="motion">
+          <a class="archive-link" href="./motion-bintan-marathon.mp4" aria-label="Play Bintan Marathon">
+            <div class="archive-art">
+              <img src="./motion-bintan-marathon.webp" width="1050" height="525" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:15</span>
+            </div>
+            <div class="archive-label">
+              <h3>Bintan Marathon</h3>
+              <p>Event awareness · Motion graphics</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="motion-mjm-teaser" data-kind="motion">
+          <a class="archive-link" href="./motion-mjm-teaser.mp4" aria-label="Play Mandiri Jogja Marathon Teaser">
+            <div class="archive-art">
+              <img src="./motion-mjm-teaser.webp" width="506" height="900" loading="lazy" decoding="async" alt="">
+              <span class="archive-badge"><span class="play-icon" aria-hidden="true"></span>0:19</span>
+            </div>
+            <div class="archive-label">
+              <h3>Mandiri Jogja Marathon Teaser</h3>
+              <p>Event teaser · Motion graphics</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-mjm-2026" data-kind="kv">
+          <a class="archive-link" href="./kv-mjm-2026.webp" aria-label="View Mandiri Jogja Marathon 2026">
+            <div class="archive-art">
+              <img src="./kv-mjm-2026.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Mandiri Jogja Marathon 2026</h3>
+              <p>Event campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="kv-master-poster" data-kind="kv">
+          <a class="archive-link" href="./kv-master-poster.webp" aria-label="View Livin’ Lifestyle Master Poster">
+            <div class="archive-art">
+              <img src="./kv-master-poster.webp" width="1021" height="1300" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ Lifestyle Master Poster</h3>
+              <p>Print key visual</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-inacraft" data-kind="kv">
+          <a class="archive-link" href="./kv-inacraft.webp" aria-label="View INACRAFT">
+            <div class="archive-art">
+              <img src="./kv-inacraft.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>INACRAFT</h3>
+              <p>Event billboard</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-umbrella" data-kind="kv">
+          <a class="archive-link" href="./kv-umbrella.webp" aria-label="View Livin’ Fest">
+            <div class="archive-art">
+              <img src="./kv-umbrella.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ Fest</h3>
+              <p>Master LED visual</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-jacoweek-bsd" data-kind="kv">
+          <a class="archive-link" href="./kv-jacoweek-bsd.webp" aria-label="View Jacoweek BSD">
+            <div class="archive-art">
+              <img src="./kv-jacoweek-bsd.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Jacoweek BSD</h3>
+              <p>Event display</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-livin-food" data-kind="kv">
+          <a class="archive-link" href="./kv-livin-food.webp" aria-label="View Livin’ Food">
+            <div class="archive-art">
+              <img src="./kv-livin-food.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ Food</h3>
+              <p>Product campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-qr-crossborder" data-kind="kv">
+          <a class="archive-link" href="./kv-qr-crossborder.webp" aria-label="View QR Crossborder">
+            <div class="archive-art">
+              <img src="./kv-qr-crossborder.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>QR Crossborder</h3>
+              <p>Payment awareness</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-gaikindo" data-kind="kv">
+          <a class="archive-link" href="./kv-gaikindo.webp" aria-label="View GAIKINDO">
+            <div class="archive-art">
+              <img src="./kv-gaikindo.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>GAIKINDO</h3>
+              <p>Event campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="kv-ksm-emas" data-kind="kv">
+          <a class="archive-link" href="./kv-ksm-emas.webp" aria-label="View KSM Emas">
+            <div class="archive-art">
+              <img src="./kv-ksm-emas.webp" width="1018" height="1300" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>KSM Emas</h3>
+              <p>Product communication</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-livin-nextg" data-kind="kv">
+          <a class="archive-link" href="./kv-livin-nextg.webp" aria-label="View Livin’ NextG">
+            <div class="archive-art">
+              <img src="./kv-livin-nextg.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ NextG</h3>
+              <p>Product campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-transfer-valas" data-kind="kv">
+          <a class="archive-link" href="./kv-transfer-valas.webp" aria-label="View Transfer Valas">
+            <div class="archive-art">
+              <img src="./kv-transfer-valas.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Transfer Valas</h3>
+              <p>Product communication</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-livin-poin" data-kind="kv">
+          <a class="archive-link" href="./kv-livin-poin.webp" aria-label="View Livin’ Poin">
+            <div class="archive-art">
+              <img src="./kv-livin-poin.webp" width="1600" height="900" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Livin’ Poin</h3>
+              <p>Rewards campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-tabungan-emas" data-kind="kv">
+          <a class="archive-link" href="./kv-tabungan-emas.webp" aria-label="View Tabungan Emas">
+            <div class="archive-art">
+              <img src="./kv-tabungan-emas.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Tabungan Emas</h3>
+              <p>Product campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-kopra-logistik" data-kind="kv">
+          <a class="archive-link" href="./kv-kopra-logistik.webp" aria-label="View Kopra Logistik Ekspor">
+            <div class="archive-art">
+              <img src="./kv-kopra-logistik.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Kopra Logistik Ekspor</h3>
+              <p>Business banking</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-kopra-garansi" data-kind="kv">
+          <a class="archive-link" href="./kv-kopra-garansi.webp" aria-label="View Kopra Bank Garansi">
+            <div class="archive-art">
+              <img src="./kv-kopra-garansi.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Kopra Bank Garansi</h3>
+              <p>Business banking</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="kv-imlek-prioritas" data-kind="kv">
+          <a class="archive-link" href="./kv-imlek-prioritas.webp" aria-label="View Imlek Mandiri Prioritas">
+            <div class="archive-art">
+              <img src="./kv-imlek-prioritas.webp" width="1040" height="1300" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Imlek Mandiri Prioritas</h3>
+              <p>Seasonal campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card" id="kv-cny-emoney" data-kind="kv">
+          <a class="archive-link" href="./kv-cny-emoney.webp" aria-label="View Chinese New Year e-money">
+            <div class="archive-art">
+              <img src="./kv-cny-emoney.webp" width="1600" height="800" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Chinese New Year e-money</h3>
+              <p>Seasonal campaign</p>
+            </div>
+          </a>
+        </article>
+        <article class="archive-card archive-card-contained" id="kv-tap-to-pay" data-kind="kv">
+          <a class="archive-link" href="./kv-tap-to-pay.webp" aria-label="View Tap to Pay">
+            <div class="archive-art">
+              <img src="./kv-tap-to-pay.webp" width="1040" height="1300" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="archive-label">
+              <h3>Tap to Pay</h3>
+              <p>Payment awareness</p>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <dialog class="archive-dialog" aria-labelledby="archive-preview-title">
+      <header class="preview-bar">
+        <div>
+          <h2 id="archive-preview-title"></h2>
+          <p class="preview-role"></p>
+        </div>
+        <button class="preview-close" type="button" autofocus>Close</button>
+      </header>
+      <div class="preview-media"></div>
+      <div class="preview-nav" role="group" aria-label="Browse archive previews">
+        <button type="button" class="preview-prev">Previous</button>
+        <span class="preview-count" aria-live="polite"></span>
+        <button type="button" class="preview-next">Next</button>
+      </div>
+    </dialog>
 
     <section class="about wrap" id="about" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>

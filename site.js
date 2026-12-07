@@ -96,18 +96,96 @@ play.addEventListener('click', () => {
   close.focus();
 });
 
-if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-  stage.addEventListener('pointermove', (event) => {
-    if (reducedMotion.matches) return;
-    const bounds = stage.getBoundingClientRect();
-    stage.style.setProperty('--pan-x', `${(event.clientX - bounds.left - bounds.width / 2) / 55}px`);
-    stage.style.setProperty('--pan-y', `${(event.clientY - bounds.top - bounds.height / 2) / 45}px`);
-  });
-  stage.addEventListener('pointerleave', () => {
-    stage.style.setProperty('--pan-x', '0px');
-    stage.style.setProperty('--pan-y', '0px');
-  });
+const iris = document.querySelector('.hero-iris');
+const precisePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const lens = { x: 0, y: 0, radius: 0, ringX: 0, ringY: 0, ringRadius: 0 };
+const target = { x: 0, y: 0, radius: 0 };
+let irisFrame;
+let irisIdle;
+let lastPointer;
+
+function animateIris() {
+  irisFrame = undefined;
+  if (reducedMotion.matches || activeReel || !stageVisible || document.hidden) {
+    iris.classList.remove('is-active');
+    lens.radius = lens.ringRadius = target.radius = 0;
+    return;
+  }
+
+  lens.x += (target.x - lens.x) * .21;
+  lens.y += (target.y - lens.y) * .21;
+  lens.radius += (target.radius - lens.radius) * .19;
+  lens.ringX += (target.x - lens.ringX) * .12;
+  lens.ringY += (target.y - lens.ringY) * .12;
+  lens.ringRadius += (target.radius - lens.ringRadius) * .13;
+  iris.style.setProperty('--iris-x', `${lens.x}px`);
+  iris.style.setProperty('--iris-y', `${lens.y}px`);
+  iris.style.setProperty('--iris-radius', `${lens.radius}px`);
+  iris.style.setProperty('--iris-ring-x', `${lens.ringX}px`);
+  iris.style.setProperty('--iris-ring-y', `${lens.ringY}px`);
+  iris.style.setProperty('--iris-ring-radius', `${lens.ringRadius}px`);
+
+  if (precisePointer.matches) {
+    const bounds = iris.getBoundingClientRect();
+    stage.style.setProperty('--pan-x', `${(lens.x / bounds.width - .5) * 17}px`);
+    stage.style.setProperty('--pan-y', `${(lens.y / bounds.height - .5) * 14}px`);
+  }
+
+  const offset = Math.max(
+    Math.abs(lens.ringX - target.x), Math.abs(lens.ringY - target.y),
+    Math.abs(lens.ringRadius - target.radius)
+  );
+  if (offset > .5) irisFrame = requestAnimationFrame(animateIris);
+  else if (target.radius === 0) iris.classList.remove('is-active');
 }
+
+function scheduleIris() {
+  if (irisFrame === undefined) irisFrame = requestAnimationFrame(animateIris);
+}
+
+function closeIris() {
+  clearTimeout(irisIdle);
+  lastPointer = undefined;
+  target.radius = 0;
+  scheduleIris();
+}
+
+function positionIris(event, touch = false) {
+  if (reducedMotion.matches || activeReel || event.target.closest('button, a, input')) {
+    closeIris();
+    return;
+  }
+  const bounds = iris.getBoundingClientRect();
+  const { clientX, clientY, timeStamp } = event;
+  if (!bounds.width || clientY < bounds.top || clientY > bounds.bottom) return;
+  const x = clientX - bounds.left;
+  const y = clientY - bounds.top;
+  const speed = lastPointer
+    ? Math.hypot(x - lastPointer.x, y - lastPointer.y) / Math.max(8, timeStamp - lastPointer.time)
+    : 0;
+
+  if (!iris.classList.contains('is-active')) {
+    lens.x = lens.ringX = x;
+    lens.y = lens.ringY = y;
+    iris.classList.add('is-active');
+  }
+  target.x = x;
+  target.y = y;
+  target.radius = touch ? Math.min(106, bounds.width * .28) : Math.min(180, 72 + speed * 42);
+  lastPointer = { x, y, time: timeStamp };
+  clearTimeout(irisIdle);
+  irisIdle = setTimeout(closeIris, touch ? 1100 : 950);
+  scheduleIris();
+}
+
+stage.addEventListener('pointermove', (event) => {
+  if (precisePointer.matches && event.pointerType === 'mouse') positionIris(event);
+});
+stage.addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'touch') positionIris(event, true);
+});
+stage.addEventListener('pointerleave', closeIris);
+reducedMotion.addEventListener('change', closeIris);
 
 const filters = document.querySelector('.project-filters');
 const buttons = [...filters.querySelectorAll('button')];
@@ -164,4 +242,92 @@ position.addEventListener('input', () => {
     cut.load();
   }
   if (seekFrame === undefined) seekFrame = requestAnimationFrame(seekCut);
+});
+
+const archive = document.querySelector('#archive');
+const archiveGrid = archive.querySelector('.archive-grid');
+const archiveCards = [...archiveGrid.querySelectorAll('.archive-card')];
+const archiveFilters = archive.querySelector('.archive-filters');
+const archiveButtons = [...archiveFilters.querySelectorAll('button')];
+const archiveStatus = archive.querySelector('#archive-status');
+archiveFilters.hidden = false;
+
+archiveFilters.addEventListener('click', (event) => {
+  const active = event.target.closest('[data-archive-filter]');
+  if (!active) return;
+  const kind = active.dataset.archiveFilter;
+  archiveButtons.forEach((button) => {
+    button.setAttribute('aria-pressed', String(button === active));
+  });
+  let shown = 0;
+  for (const card of archiveCards) {
+    card.hidden = kind !== 'all' && card.dataset.kind !== kind;
+    if (!card.hidden) shown++;
+  }
+  archiveStatus.textContent = `Showing ${shown} works`;
+});
+
+const preview = document.querySelector('.archive-dialog');
+const previewTitle = preview.querySelector('#archive-preview-title');
+const previewRole = preview.querySelector('.preview-role');
+const previewMedia = preview.querySelector('.preview-media');
+const previewClose = preview.querySelector('.preview-close');
+const previewPrevious = preview.querySelector('.preview-prev');
+const previewNext = preview.querySelector('.preview-next');
+const previewCount = preview.querySelector('.preview-count');
+let previewGroup = [];
+let previewIndex = 0;
+let previewAnchor;
+
+function showArchiveWork(index) {
+  if (!previewGroup[index]) return;
+  previewIndex = index;
+  const card = previewGroup[index];
+  const title = card.querySelector('h3').textContent;
+  const role = card.querySelector('p').textContent;
+  const source = card.querySelector('a').href;
+
+  previewMedia.querySelector('video')?.pause();
+  const isVideo = card.dataset.kind === 'motion';
+  const media = document.createElement(isVideo ? 'video' : 'img');
+  media.src = source;
+  if (isVideo) {
+    media.controls = true;
+    media.playsInline = true;
+    media.preload = 'metadata';
+    media.poster = card.querySelector('img').src;
+    media.setAttribute('aria-label', title);
+  } else {
+    media.alt = title;
+  }
+
+  previewTitle.textContent = title;
+  previewRole.textContent = role;
+  previewCount.textContent = `${index + 1} of ${previewGroup.length}`;
+  previewPrevious.disabled = index === 0;
+  previewNext.disabled = index === previewGroup.length - 1;
+  previewMedia.replaceChildren(media);
+}
+
+archiveGrid.addEventListener('click', (event) => {
+  const link = event.target.closest('.archive-link');
+  if (!link || event.defaultPrevented || event.button !== 0 ||
+      event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (typeof preview.showModal !== 'function') return;
+  event.preventDefault();
+  previewAnchor = link;
+  previewGroup = archiveCards.filter((card) => !card.hidden);
+  music.pause();
+  film.pause();
+  showArchiveWork(previewGroup.indexOf(link.closest('.archive-card')));
+  preview.showModal();
+});
+
+previewClose.addEventListener('click', () => preview.close());
+previewPrevious.addEventListener('click', () => showArchiveWork(previewIndex - 1));
+previewNext.addEventListener('click', () => showArchiveWork(previewIndex + 1));
+preview.addEventListener('close', () => {
+  previewMedia.querySelector('video')?.pause();
+  previewMedia.replaceChildren();
+  previewAnchor?.focus();
 });
