@@ -96,23 +96,55 @@ play.addEventListener('click', () => {
   close.focus();
 });
 
-if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
-  stage.addEventListener('pointermove', (event) => {
-    if (reducedMotion.matches) return;
-    const bounds = stage.getBoundingClientRect();
-    stage.style.setProperty('--pan-x', `${(event.clientX - bounds.left - bounds.width / 2) / 55}px`);
-    stage.style.setProperty('--pan-y', `${(event.clientY - bounds.top - bounds.height / 2) / 45}px`);
-  });
-  stage.addEventListener('pointerleave', () => {
-    stage.style.setProperty('--pan-x', '0px');
-    stage.style.setProperty('--pan-y', '0px');
-  });
+const viewfinder = stage.querySelector('.viewfinder');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 701px)');
+let pointerFrame = 0;
+let pendingPointer = null;
+
+function resetViewfinder() {
+  if (pointerFrame) cancelAnimationFrame(pointerFrame);
+  pointerFrame = 0;
+  pendingPointer = null;
+  stage.classList.remove('is-tracking');
+  stage.style.removeProperty('--pan-x');
+  stage.style.removeProperty('--pan-y');
+  viewfinder.style.removeProperty('transform');
 }
+
+function placeViewfinder() {
+  pointerFrame = 0;
+  if (!pendingPointer || activeReel || reducedMotion.matches || !finePointer.matches) return;
+  const rect = stage.getBoundingClientRect();
+  const x = Math.min(rect.width, Math.max(0, pendingPointer.clientX - rect.left));
+  const y = Math.min(rect.height, Math.max(0, pendingPointer.clientY - rect.top));
+  if (!rect.width || !rect.height) return;
+  stage.style.setProperty('--pan-x', `${((x / rect.width) - .5) * -32}px`);
+  stage.style.setProperty('--pan-y', `${((y / rect.height) - .5) * -22}px`);
+  viewfinder.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  stage.classList.add('is-tracking');
+}
+
+stage.addEventListener('pointermove', (event) => {
+  if (event.pointerType === 'touch' || activeReel || reducedMotion.matches || !finePointer.matches) return;
+  if (event.target.closest('.hero-intro, .stage-bottom')) {
+    resetViewfinder();
+    return;
+  }
+  pendingPointer = {clientX: event.clientX, clientY: event.clientY};
+  if (!pointerFrame) pointerFrame = requestAnimationFrame(placeViewfinder);
+}, {passive: true});
+stage.addEventListener('pointerleave', resetViewfinder);
+stage.addEventListener('pointercancel', resetViewfinder);
+play.addEventListener('click', resetViewfinder);
+finePointer.addEventListener('change', resetViewfinder);
+reducedMotion.addEventListener('change', resetViewfinder);
 
 const filters = document.querySelector('.project-filters');
 const buttons = [...filters.querySelectorAll('button')];
 const projects = [...document.querySelectorAll('.project')];
 const status = document.querySelector('#filter-status');
+const archive = document.querySelector('.work-archive');
+const archiveItems = [...archive.querySelectorAll('.archive-item')];
 
 function filterProjects(active) {
   const category = active.dataset.filter;
@@ -124,6 +156,13 @@ function filterProjects(active) {
     project.hidden = category !== 'all' && project.dataset.category !== category;
     if (!project.hidden) count++;
   }
+  let archiveCount = 0;
+  for (const item of archiveItems) {
+    item.hidden = category !== 'all' && item.dataset.category !== category;
+    if (!item.hidden) archiveCount++;
+  }
+  archive.hidden = archiveCount === 0;
+  count += archiveCount;
   status.textContent = count === 1 ? 'Showing one project' : `Showing ${count} projects`;
 }
 filters.hidden = false;
