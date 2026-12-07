@@ -176,12 +176,25 @@ h3 { font-size: clamp(1.6rem, 2.8vw, 2.8rem); letter-spacing: -.06em; line-heigh
 }
 .stage-film.is-visible { opacity: 1; }
 .stage-aside { display: flex; flex-direction: column; gap: .55rem; align-items: flex-end; }
+.stage-controls { display: flex; align-items: center; gap: .9rem; }
 .stage-motion {
   appearance: none; border: 0; background: transparent; color: var(--subtle);
   text-decoration: underline; text-underline-offset: .25em; font: inherit;
   font-size: .88rem; cursor: pointer; padding: .32rem 0;
 }
 .stage-motion:hover { color: #fff; }
+.stage-sound {
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer;
+  border: 1px solid #cbb4ec75; border-radius: 99px; padding: .34rem .7rem;
+  color: #ecdefa; background: #17101c99; font: inherit; font-size: .86rem;
+}
+.stage-sound:hover { border-color: #f0e5ff; }
+.sound-indicator {
+  width: .46rem; height: .46rem; border: 1px solid currentColor; border-radius: 50%;
+}
+.stage-sound[aria-pressed="true"] { color: #181120; background: #e1ceff; border-color: #e1ceff; }
+.stage-sound[aria-pressed="true"] .sound-indicator { background: currentColor; }
+.stage-sound:disabled { opacity: .5; cursor: default; }
 .project-filters {
   display: flex; flex-wrap: wrap; gap: .55rem; margin: 0 0 clamp(1.5rem, 4vw, 2.7rem);
 }

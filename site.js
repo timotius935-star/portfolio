@@ -2,6 +2,8 @@ const stage = document.querySelector('.stage');
 const play = document.querySelector('.reel-play');
 const film = document.querySelector('.stage-film');
 const motion = document.querySelector('.stage-motion');
+const music = document.querySelector('.ambient-score');
+const sound = document.querySelector('.stage-sound');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 function playBackground() {
@@ -32,9 +34,27 @@ reducedMotion.addEventListener('change', (event) => {
   if (event.matches) film.pause();
 });
 
+sound.hidden = false;
+music.addEventListener('playing', () => sound.setAttribute('aria-pressed', 'true'));
+music.addEventListener('pause', () => sound.setAttribute('aria-pressed', 'false'));
+music.addEventListener('error', () => {
+  sound.setAttribute('aria-pressed', 'false');
+  sound.disabled = true;
+});
+sound.addEventListener('click', () => {
+  if (music.paused) {
+    if (!music.getAttribute('src')) music.src = music.dataset.src;
+    music.volume = .62;
+    music.play().catch(() => sound.setAttribute('aria-pressed', 'false'));
+  } else {
+    music.pause();
+  }
+});
+
 play.addEventListener('click', () => {
   if (stage.querySelector('iframe')) return;
   film.pause();
+  music.pause();
   const player = document.createElement('iframe');
   player.title = 'Timotius Jeremy | Design in Motion showreel';
   player.src = 'https://www.youtube-nocookie.com/embed/B3zRo_n6jt4?autoplay=1';

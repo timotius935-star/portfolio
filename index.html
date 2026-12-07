@@ -44,11 +44,17 @@
             </div>
             <div class="stage-aside">
               <p class="stage-caption">From <a href="#ai-battle">AI Battle Scene</a></p>
-              <button class="stage-motion" type="button" hidden>Play background</button>
+              <div class="stage-controls">
+                <button class="stage-motion" type="button" hidden>Play background</button>
+                <button class="stage-sound" type="button" aria-pressed="false" hidden>
+                  <span class="sound-indicator" aria-hidden="true"></span>Music
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </div>
+      <audio class="ambient-score" loop preload="none" data-src="./ambient-score.m4a"></audio>
       <div class="reel-caption wrap">
         <span>Motion graphics · Key visuals · Video editing</span>
         <a href="https://youtu.be/B3zRo_n6jt4" target="_blank" rel="noopener">Watch on YouTube</a>
