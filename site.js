@@ -5,8 +5,12 @@ const motion = document.querySelector('.stage-motion');
 const music = document.querySelector('.ambient-score');
 const sound = document.querySelector('.stage-sound');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let backgroundEnabled = !reducedMotion.matches && !navigator.connection?.saveData;
+let stageVisible = true;
+let activeReel = null;
 
 function playBackground() {
+  if (!stageVisible || document.hidden || activeReel) return;
   if (!film.getAttribute('src')) film.src = film.dataset.src;
   film.play().catch(() => {
     motion.textContent = 'Play background';
@@ -25,13 +29,26 @@ film.addEventListener('error', () => {
   film.classList.remove('is-visible');
 });
 motion.hidden = false;
-motion.addEventListener('click', () => {
-  if (film.paused) playBackground();
+function syncBackground() {
+  if (backgroundEnabled && stageVisible && !document.hidden && !activeReel) playBackground();
   else film.pause();
+}
+
+motion.addEventListener('click', () => {
+  backgroundEnabled = film.paused;
+  syncBackground();
 });
-if (!reducedMotion.matches && !navigator.connection?.saveData) playBackground();
+const stageObserver = new IntersectionObserver(([entry]) => {
+  stageVisible = entry.isIntersecting;
+  syncBackground();
+});
+stageObserver.observe(stage);
+document.addEventListener('visibilitychange', syncBackground);
 reducedMotion.addEventListener('change', (event) => {
-  if (event.matches) film.pause();
+  if (event.matches) {
+    backgroundEnabled = false;
+    syncBackground();
+  }
 });
 
 sound.hidden = false;
@@ -52,7 +69,7 @@ sound.addEventListener('click', () => {
 });
 
 play.addEventListener('click', () => {
-  if (stage.querySelector('iframe')) return;
+  if (activeReel) return;
   film.pause();
   music.pause();
   const player = document.createElement('iframe');
@@ -61,9 +78,22 @@ play.addEventListener('click', () => {
   player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   player.referrerPolicy = 'strict-origin-when-cross-origin';
   player.allowFullscreen = true;
+  const close = document.createElement('button');
+  close.className = 'close-reel';
+  close.type = 'button';
+  close.textContent = 'Close showreel';
+  close.addEventListener('click', () => {
+    player.remove();
+    close.remove();
+    activeReel = null;
+    stage.classList.remove('is-playing');
+    syncBackground();
+    play.focus();
+  });
+  activeReel = player;
   stage.classList.add('is-playing');
-  stage.append(player);
-  player.focus();
+  stage.append(player, close);
+  close.focus();
 });
 
 if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
@@ -101,4 +131,37 @@ buttons.forEach((button) => button.addEventListener('click', () => filterProject
 
 document.querySelector('.stage-caption a').addEventListener('click', () => {
   if (document.querySelector('#ai-battle').hidden) filterProjects(buttons[0]);
+});
+
+const cut = document.querySelector('.cut-video');
+const cutControls = document.querySelector('.cut-controls');
+const position = document.querySelector('#cut-position');
+const time = document.querySelector('.cut-time');
+let targetTime = 0;
+let seekFrame;
+
+function seekCut() {
+  seekFrame = undefined;
+  if (cut.readyState >= HTMLMediaElement.HAVE_METADATA) {
+    cut.currentTime = Math.min(targetTime, Math.max(0, cut.duration - 0.05));
+  }
+}
+
+cutControls.hidden = false;
+cut.addEventListener('loadedmetadata', seekCut);
+cut.addEventListener('error', () => {
+  cut.hidden = true;
+  cutControls.hidden = true;
+});
+position.addEventListener('input', () => {
+  targetTime = Number(position.value);
+  time.textContent = `${targetTime.toFixed(2)} s`;
+  position.setAttribute('aria-valuetext', `${targetTime.toFixed(2)} seconds`);
+  if (!cut.getAttribute('src')) {
+    cut.preload = 'auto';
+    cut.src = cut.dataset.src;
+    cut.hidden = false;
+    cut.load();
+  }
+  if (seekFrame === undefined) seekFrame = requestAnimationFrame(seekCut);
 });
